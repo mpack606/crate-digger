@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::ui::{album_search::AlbumSearch, navigation_menu::NavigationMenu};
+use crate::ui::router::Route;
 
 const MAIN_CSS: Asset = asset!("/assets/main.css");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
@@ -21,8 +21,7 @@ fn App() -> Element {
         document::Stylesheet { href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" }
         div { class: "flex min-h-screen justify-center bg-sleeve-white p-6",
             div { class: "flex w-full max-w-6xl flex-col md:flex-row border border-groove-gray rounded-xl overflow-hidden",
-                NavigationMenu {}
-                AlbumSearch {}
+                Router::<Route> {}
             }
         }
     }
