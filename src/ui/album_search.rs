@@ -34,7 +34,7 @@ pub fn AlbumSearch() -> Element {
                 }
             }
             if search_loaded() {
-                p { class: "text-groove-gray",
+                p { class: "text-groove-gray p-1",
                     {albums.len().to_string()}
                     " results"
                 }
