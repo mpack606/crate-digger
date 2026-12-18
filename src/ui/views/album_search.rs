@@ -33,7 +33,15 @@ pub fn AlbumSearch() -> Element {
             //         }
             //     }
             // }
-            SearchInputBar { "Search albums " }
+            SearchInputBar {
+                label: "Search albums ",
+                on_search: move |_ev| {
+                    spawn(async move {
+                        search_albums(&mut albums, &query).await;
+                        search_loaded.set(true);
+                    });
+                },
+            }
             if search_loaded() {
                 p { class: "text-groove-gray p-1",
                     {albums.len().to_string()}
