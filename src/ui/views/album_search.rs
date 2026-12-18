@@ -12,27 +12,6 @@ pub fn AlbumSearch() -> Element {
     // todo change save button state based on if album is present in library
     rsx! {
         div { class: "min-w-0 flex-1 p",
-            // div { class: "border-b border-groove-gray p-4",
-            //     p {
-            //         label { class: "font-bold", "Search albums " }
-            //     }
-            //     p {
-            //         //todo add search icon
-            //         //todo add 'x' to clear query
-            //         input {
-            //             r#type: "text",
-            //             placeholder: "Search query...",
-            //             oninput: move |e| query.set(e.value()),
-            //         }
-            //         button {
-            //             onclick: move |_| async move {
-            //                 search_albums(&mut albums, &query).await;
-            //                 search_loaded.set(true);
-            //             },
-            //             "Search"
-            //         }
-            //     }
-            // }
             SearchInputBar {
                 label: "Search albums ",
                 on_search: move |_ev| {
